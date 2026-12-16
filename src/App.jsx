@@ -1,5 +1,5 @@
-コミットなう
-
+// コミットなう
+// npm run dev
 import { useState } from "react";
 import { Reorder } from "framer-motion";
 import "./styles.css";
