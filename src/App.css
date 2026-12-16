@@ -60,6 +60,7 @@ button {
   transition: 0.3s;
 }
 
+
 button:hover {
   background: #a77842;
   transform: scale(1.05);
@@ -110,19 +111,22 @@ button:hover {
 
 /* 本を並べる場所 */
 .books {
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  flex-wrap: wrap;
-  gap: 12px;
-  width: 100%;
-  max-width: 850px;
-  margin: 35px auto;
-  padding: 25px;
-  background: #392719;
-  border: 8px solid #76502f;
-  border-radius: 8px;
-  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(75px, 85px));
+    grid-auto-rows: 230px;
+    justify-content: center;
+    align-items: end;
+    gap: 15px 12px;
+  
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+  
+    background: #392719;
+    border: 8px solid #76502f;
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7);
 }
 
 /* 本の背表紙 */
@@ -147,8 +151,9 @@ button:hover {
 }
 
 .book:hover {
-  transform: translateY(-12px);
-  box-shadow: 0 0 20px #c9a45d;
+  transform: translateY(-15px) scale(1.08);
+  filter: brightness(1.3);
+  z-index: 2;
 }
 
 /* 書架の看板ボタン */
@@ -162,24 +167,72 @@ button.wood-sign {
 .reader-screen {
   width: 95%;
   max-width: 1100px;
+  background-image: url(/images/read-book.png);
+  background-size: cover;
+
 }
 
 /* 開いた本 */
 .open-book {
+  
   display: flex;
   justify-content: center;
 
   width: 100%;
   max-width: 850px;
-  min-height: 350px;
+  min-height: 420px;
 
   margin: 30px auto;
 
   background: #392719;
-  border: 5px solid #76502f;
-  border-radius: 8px;
+  border: 8px solid #76502f;
+  border-radius: 12px;
 
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.7),
+    inset 0 0 15px rgba(0, 0, 0, 0.5);
+
+  overflow: hidden;
+
+  perspective: 1200px;
+}
+
+/* 左ページのめくり動作 */
+.book-page:first-child {
+  transform-origin: right center;
+  animation: leftPageTurn 0.5s ease;
+}
+
+/* 右ページのめくり動作 */
+.book-page:last-child {
+  transform-origin: left center;
+  animation: rightPageTurn 0.5s ease;
+}
+
+/* 左ページのアニメーション */
+@keyframes leftPageTurn {
+  from {
+    transform: rotateY(12deg);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+/* 右ページのアニメーション */
+@keyframes rightPageTurn {
+  from {
+    transform: rotateY(-12deg);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
 }
 
 /* 左右のページ */
@@ -189,27 +242,59 @@ button.wood-sign {
   flex: 1;
   min-width: 0;
 
-  padding: 35px 25px 50px;
+  padding: 45px 30px 55px;
 
-  background: #f0dfb9;
+  background: linear-gradient(
+    90deg,
+    #d9c49c,
+    #f5e8c9 12%,
+    #f0dfb9 85%,
+    #dfcba5
+  );
+
   color: #392719;
 
   text-align: left;
   line-height: 2;
 
   white-space: pre-line;
-
-  animation: pageFade 0.5s ease;
 }
 
-/* 本の中央の綴じ目 */
+/* 左ページ */
 .book-page:first-child {
-  border-right: 2px solid #c2a77c;
-  border-radius: 4px 0 0 4px;
+  border-right: 1px solid #b49a70;
+  border-radius: 8px 0 0 8px;
+
+  box-shadow:
+    inset -12px 0 15px rgba(70, 45, 20, 0.15);
 }
 
+/* 右ページ */
 .book-page:last-child {
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 8px 8px 0;
+
+  box-shadow:
+    inset 12px 0 15px rgba(70, 45, 20, 0.15);
+}
+
+/* ページ内の文章 */
+.book-page p {
+  margin: 0;
+
+  /* 10行分の高さ */
+  height: 20em;
+
+  /* 1行の高さ */
+  line-height: 2em;
+
+  /* 行の下に黒い線を引く */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2em - 1px),
+    #392719 calc(2em - 1px),
+    #392719 2em
+  );
 }
 
 /* ページ番号 */
@@ -311,6 +396,40 @@ button.wood-sign {
   transition: 0.2s;
 }
 
+/* 本棚ごとの看板デザイン */
+.shelf-sign {
+  min-width: 180px;
+  margin: 10px;
+}
+
+/* 日本文学：深い赤色 */
+.wood-sign.japanese-sign {
+  background: linear-gradient(
+    135deg,
+    #75402f,
+    #3f211d
+  );
+}
+
+/* 海外文学：深い青色 */
+.wood-sign.foreign-sign {
+  background: linear-gradient(
+    135deg,
+    #405b78,
+    #1e3047
+  );
+}
+
+/* 詩・短編集：紫色 */
+.wood-sign.poetry-sign {
+  background: linear-gradient(
+    135deg,
+    #685078,
+    #352541
+  );
+}
+
+
 /* マウスを乗せたとき */
 .wood-sign:hover {
   filter: brightness(1.3);
@@ -384,6 +503,78 @@ button.wood-sign {
   background-image: url("/images/science-room.png");
 }
 
+/* 文学書架：深い赤色 */
+.wood-sign.literature-sign {
+  background: linear-gradient(135deg, #75402f, #3f211d);
+}
+
+/* 歴史書架：落ち着いた茶色 */
+.wood-sign.history-sign {
+  background: linear-gradient(135deg, #80603c, #49351f);
+}
+
+/* 科学書架：深い青色 */
+.wood-sign.science-sign {
+  background: linear-gradient(135deg, #405b78, #1e3047);
+}
+
+/* 本の詳細画面の背景 */
+.book-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+/* 本の詳細カード 個人的には消した方が好き-----*/
+/*
+.book-detail {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  padding: 35px 30px;
+  text-align: center;
+  color: #f5e6c8;
+
+  background: linear-gradient(
+    145deg,
+    #513923,
+    #24180f
+  );
+---------------------------------------------------*/
+
+  border: 3px solid #b28a50;
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 0 5px rgba(178, 138, 80, 0.2),
+    0 15px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* 本のタイトル */
+.book-detail h2 {
+  color: #f5d69a;
+  font-size: 28px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+/* 著者・説明文 */
+.book-detail p {
+  line-height: 1.9;
+  margin: 12px 0;
+}
+
+/* 詳細画面のボタン */
+.book-detail button {
+  margin: 12px 6px 0;
+}
+
 /* ページ切り替え演出 */
 @keyframes pageFade {
   from {
@@ -395,6 +586,46 @@ button.wood-sign {
   }
 }
 
+/* 本の表紙 */
+.book-cover {
+  display: block;
+  width: 160px;
+  height: 230px;
+  object-fit: cover;
+  margin: 0 auto 20px;
+
+  border: 3px solid #b28a50;
+  border-radius: 5px;
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* 木製の読書台 */
+.reading-desk {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 35px auto;
+
+  padding: 25px 15px 35px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #76502f,
+      #392719 40%,
+      #654326 70%,
+      #392719
+    );
+
+  border: 5px solid #24170f;
+  border-radius: 12px;
+
+  box-shadow:
+    0 15px 25px rgba(0, 0, 0, 0.7),
+    inset 0 2px 8px rgba(255, 220, 160, 0.2);
+}
+/* こっからスマホ----------------------------------------------------- */
 /* スマートフォン */
 @media (max-width: 600px) {
   .open-book {
@@ -480,5 +711,14 @@ button.wood-sign {
       url("/images/science-room-mobile.png");
     background-size: cover;
     background-position: center;
+  }
+}
+
+/* スマホで本をタップしたときの演出 */
+@media (hover: none) {
+  .book:active {
+    transform: translateY(-15px) scale(1.08);
+    filter: brightness(1.3);
+    z-index: 2;
   }
 }
